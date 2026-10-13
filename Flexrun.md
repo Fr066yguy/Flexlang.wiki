@@ -1,58 +1,51 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>flxrun Tutorial</h1><p>Learn how to run FlexLang programs from your terminal using <code inline="">flxrun</code>.</p><h2>📖 What Is flxrun?</h2><p><code inline="">flxrun</code> is a command-line launcher for FlexLang. It lets you execute <code inline="">.flx</code> scripts without manually typing the Python engine path every time.</p><p>For example:</p><pre><code class="language-powershell">flxrun hello.flx
-</code></pre><p>Instead of typing:</p><pre><code class="language-powershell">py engine.py hello.flx
-</code></pre><blockquote><p><strong>Note:</strong> <code inline="">flxrun</code> must be installed and configured in your system PATH. The launcher described here is the Windows version.</p></blockquote><hr><h2>🛠️ 1. Requirements</h2><p>Before starting, make sure you have:</p><ul><li><p>Python installed.</p></li><li><p>FlexLang downloaded to your computer.</p></li><li><p>The <code inline="">engine.py</code> file in your FlexLang folder.</p></li><li><p>A terminal such as PowerShell.</p></li></ul><p>You can check Python by running:</p><pre><code class="language-powershell">py --version
-</code></pre><p>If Python is installed correctly, a version number should appear.</p><hr><h2>⚙️ 2. Create the flxrun Launcher</h2><p>This section explains how to create the Windows launcher.</p><h3>Step 1: Create a launcher folder</h3><p>Open PowerShell and run:</p><pre><code class="language-powershell">New-Item -ItemType Directory -Force "$HOME\FlexLangBin"
-</code></pre><h3>Step 2: Create flxrun.cmd</h3><p>Run:</p><pre><code class="language-powershell">@'
-@echo off
-py "%USERPROFILE%\Desktop\Flexlang\engine.py" %*
-'@ | Set-Content -Encoding ASCII "$HOME\FlexLangBin\flxrun.cmd"
-</code></pre><p><strong>Important:</strong> This example assumes FlexLang is located at:</p><pre><code class="language-text">%USERPROFILE%\Desktop\Flexlang\engine.py
-</code></pre><p>If your project is stored somewhere else, change the path inside <code inline="">flxrun.cmd</code> to match your actual <code inline="">engine.py</code> location.</p><h3>Step 3: Add the launcher folder to PATH</h3><p>Run this in PowerShell:</p><pre><code class="language-powershell">$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
-$launcherPath = "$HOME\FlexLangBin"
+<!--StartFragment--><html><head></head><body><h1>FlexLang Syntax Guide</h1><p>Welcome to the FlexLang Syntax Guide!</p><p>This page explains the basic structure of FlexLang programs, including strings, variables, operators, comments, lists, conditions, and code blocks.</p><p>FlexLang is a Python-powered, plugin-based language. The exact syntax available to a program depends on the features loaded by its plugins.</p><hr><h2>1. Basic Program Structure</h2><p>FlexLang programs use the <code inline="">.flx</code> file extension.</p><p>Example:</p><pre><code class="language-flexlang">create player set "Alex"
+create score set 10
 
-if (($userPath -split ";") -notcontains $launcherPath) {
-    [Environment]::SetEnvironmentVariable(
-        "Path",
-        (($userPath.TrimEnd(";") + ";" + $launcherPath).Trim(";")),
-        "User"
-    )
-}
-</code></pre><p>Close and reopen PowerShell so the updated PATH takes effect.</p><h3>Step 4: Test the launcher</h3><p>Run:</p><pre><code class="language-powershell">flxrun
-</code></pre><p>If the launcher is configured correctly, FlexLang should start or display its usage behavior.</p><hr><h2>💻 3. Create Your First Program</h2><p>Create a file named <code inline="">hello.flx</code> containing:</p><pre><code class="language-flexlang">create player set "FlexLang"
-say "Hello, {player}!"
-</code></pre><p>Save the file somewhere easy to find, such as your Desktop.</p><p>Open PowerShell in that folder and run:</p><pre><code class="language-powershell">flxrun hello.flx
-</code></pre><p>Expected output:</p><pre><code class="language-text">Hello, FlexLang!
-</code></pre><hr><h2>📂 4. Run Programs from Any Folder</h2><p>Once <code inline="">flxrun</code> is configured, you can run scripts by supplying their paths.</p><p>For example:</p><pre><code class="language-powershell">flxrun "$HOME\Desktop\hello.flx"
-</code></pre><p>You can also navigate to a project folder first:</p><pre><code class="language-powershell">cd "$HOME\Desktop\MyFlexProject"
-flxrun main.flx
-</code></pre><hr><h2>🧮 5. Run a Math Program</h2><p>Create <code inline="">math_test.flx</code>:</p><pre><code class="language-flexlang">create result set 10
+say "Welcome, {player}!"
+say "Your score is {score}"
+</code></pre><p>Each instruction is written on its own line.</p><p>Save this code as <code inline="">hello.flx</code>, then run it from the project directory:</p><pre><code class="language-powershell">flxrun hello.flx
+</code></pre><p>Alternatively, if you haven't configured <code inline="">flxrun</code>, use:</p><pre><code class="language-powershell">py engine.py hello.flx
+</code></pre><hr><h2>2. Strings and Text</h2><p>Strings represent text and are commonly written inside quotation marks.</p><pre><code class="language-flexlang">create name set "Alex"
+say "Hello, world!"
+say "Welcome, {name}!"
+</code></pre><p>FlexLang supports variable interpolation in strings through the syntax shown above, provided the relevant feature is loaded.</p><p>Use quotation marks around text values.</p><hr><h2>3. Variables</h2><p>Variables store values that can be reused throughout a program.</p><p>Create a variable:</p><pre><code class="language-flexlang">create score set 100
+create player set "Alex"
+create active set true
+</code></pre><p>Update a variable:</p><pre><code class="language-flexlang">score = score + 25
+</code></pre><p>Display a variable:</p><pre><code class="language-flexlang">say "Score: {score}"
+</code></pre><p>See the <strong>Variables</strong> wiki page for more details.</p><hr><h2>4. Numbers and Operators</h2><p>FlexLang's math feature supports arithmetic operations.</p>
+Operator | Meaning | Example
+-- | -- | --
++ | Addition | score = score + 5
+- | Subtraction | score = score - 2
+* | Multiplication | score = score * 3
+/ | Division | score = score / 2
 
-result = result + 5
-result = result * 2
-
-say "Final result: {result}"
-</code></pre><p>Run it:</p><pre><code class="language-powershell">flxrun math_test.flx
-</code></pre><p>Expected final message:</p><pre><code class="language-text">Final result: 30
-</code></pre><p>The math plugin may also print intermediate calculation output.</p><hr><h2>📦 6. Use Imports</h2><p>Suppose you have two files in the same project folder.</p><p><strong>helper.flx</strong></p><pre><code class="language-flexlang">say "Helper loaded!"
-create bonus set 32
-</code></pre><p><strong>main.flx</strong></p><pre><code class="language-flexlang">import "helper.flx"
-say "Bonus: {bonus}"
-</code></pre><p>Run the main file:</p><pre><code class="language-powershell">flxrun main.flx
-</code></pre><p>Keep imported files within the project folder permitted by FlexLang's import plugin.</p><hr><h2>❌ 7. Troubleshooting</h2><h3><code inline="">'flxrun' is not recognized</code></h3><p>Possible causes:</p><ul><li><p>The launcher folder is not in PATH.</p></li><li><p>You have not reopened PowerShell.</p></li><li><p><code inline="">flxrun.cmd</code> was saved in the wrong folder.</p></li></ul><p>Check that this file exists:</p><pre><code class="language-powershell">Test-Path "$HOME\FlexLangBin\flxrun.cmd"
-</code></pre><p>A result of <code inline="">True</code> means the file exists at that location.</p><h3>Python cannot find engine.py</h3><p>Check that the path inside <code inline="">flxrun.cmd</code> matches your actual FlexLang installation.</p><p>You can bypass the launcher by running:</p><pre><code class="language-powershell">py "$HOME\Desktop\Flexlang\engine.py" "$HOME\Desktop\hello.flx"
-</code></pre><p>Change the paths if your files are stored elsewhere.</p><h3>A plugin does not work</h3><ul><li><p>Check that the plugin exists inside <code inline="">features/</code>.</p></li><li><p>Check for Python syntax errors in the plugin.</p></li><li><p>Read the terminal output for error messages.</p></li><li><p>Confirm that the syntax matches the plugin's supported commands.</p></li></ul><h3>The script cannot be found</h3><p>Check your current directory:</p><pre><code class="language-powershell">Get-Location
-</code></pre><p>List the files:</p><pre><code class="language-powershell">Get-ChildItem
-</code></pre><p>Make sure your <code inline="">.flx</code> file is in that folder, or provide its full path.</p><hr><h2>📌 Useful Commands</h2>
-Command | Purpose
--- | --
-py --version | Check Python
-flxrun hello.flx | Run a FlexLang script
-flxrun main.flx | Run a project's main script
-Get-Location | Show the current directory
-Get-ChildItem | List files in the current directory
-
-<hr><h2>🎉 You're Ready!</h2><p>You now know how to configure <code inline="">flxrun</code>, execute <code inline="">.flx</code> files, use imports, and troubleshoot common setup issues.</p><p>For more information, visit the <a href="https://github.com/Fr066yguy/Flexlang">FlexLang GitHub repository</a>.</p><p><strong>FlexLang — Built with Python. Extended with plugins. Made to evolve.</strong></p></body></html><!--EndFragment-->
+<p>Examples:</p><pre><code class="language-flexlang">score == 100
+score != 0
+score &gt; 50
+score &lt; 200
+score &gt;= 100
+score &lt;= 100
+</code></pre><p>The exact way comparison results are used depends on the comparison and condition plugins.</p><hr><h2>7. Conditions</h2><p>Conditions allow programs to make decisions.</p><p>FlexLang includes an <code inline="">if/else</code> feature. A typical block-style example is:</p><pre><code class="language-flexlang">if score &gt;= 100
+    say "Level complete!"
+else
+    say "Keep going!"
+end
+</code></pre><p>Check that your installed <code inline="">if_else.py</code> plugin supports this exact block syntax before relying on it.</p><p>See the <strong>Conditions</strong> wiki page for a dedicated guide.</p><hr><h2>8. Lists</h2><p>Lists store multiple values under one variable name.</p><p>Create a list:</p><pre><code class="language-flexlang">list.create inventory
+</code></pre><p>Add items:</p><pre><code class="language-flexlang">list.add inventory "Iron"
+list.add inventory "Copper"
+</code></pre><p>Display the list:</p><pre><code class="language-flexlang">list.show inventory
+</code></pre><p>Lists are provided by the lists plugin.</p><p>See the <strong>Lists</strong> wiki page for more commands.</p><hr><h2>9. Importing Other Files</h2><p>The import feature lets you reuse code from other <code inline="">.flx</code> files.</p><p>For example:</p><pre><code class="language-flexlang">import "helper.flx"
+</code></pre><p>This imports code from <code inline="">helper.flx</code>, subject to the restrictions implemented by your import plugin.</p><p>Imported files should be kept in the permitted project directory.</p><p>See the <strong>Imports</strong> wiki page for more information.</p><hr><h2>10. Try and Catch</h2><p>The error-handling plugin provides <code inline="">try</code> and <code inline="">catch</code> blocks.</p><p>Example:</p><pre><code class="language-flexlang">try
+    say "Running protected code"
+catch error
+    say "An error occurred: {error}"
+end
+</code></pre><p>This example illustrates the intended structure. Error handling depends on the behavior of your installed plugin and the way the engine reports errors.</p><hr><h2>11. Input and Other Features</h2><p>Additional plugins can add syntax for input, delays, random values, games, terminal operations, and more.</p><p>The available commands depend on the plugins included with your copy of FlexLang.</p><p>Check the <code inline="">features/</code> folder to discover the capabilities available in your installation.</p><hr><h2>12. Common Syntax Mistakes</h2><h3>Missing quotation marks</h3><p>Incorrect:</p><pre><code class="language-flexlang">create name set Alex
+</code></pre><p>Correct:</p><pre><code class="language-flexlang">create name set "Alex"
+</code></pre><h3>Using a missing plugin</h3><p>If FlexLang doesn't recognize an instruction, check whether the plugin implementing it exists and loads successfully.</p><h3>Incorrect file extension</h3><p>Save FlexLang programs as <code inline="">.flx</code> files rather than <code inline="">.txt</code> files.</p><h3>Missing block endings</h3><p>If a feature uses <code inline="">end</code> to close a block, make sure the block is properly terminated.</p><hr><h2>What's Next?</h2><p>Continue learning FlexLang:</p><ul><li><p><strong>Getting Started</strong> — install and run FlexLang.</p></li><li><p><strong>Variables</strong> — create and update values.</p></li><li><p><strong>Math</strong> — calculate results.</p></li><li><p><strong>Lists</strong> — store collections.</p></li><li><p><strong>Conditions</strong> — control program flow.</p></li><li><p><strong>Imports</strong> — reuse other files.</p></li><li><p><strong>Plugin Development</strong> — create custom features.</p></li></ul><p><strong>Project repository:</strong> <a href="https://github.com/Fr066yguy/Flexlang">https://github.com/Fr066yguy/Flexlang</a></p><p><em>FlexLang — Built with Python. Extended with plugins. Made to evolve.</em></p></body></html><!--EndFragment-->
 </body>
 </html>
